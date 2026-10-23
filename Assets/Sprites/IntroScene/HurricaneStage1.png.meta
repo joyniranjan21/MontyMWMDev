@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      HurricaneStage1_0: -8720373648984913225
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
