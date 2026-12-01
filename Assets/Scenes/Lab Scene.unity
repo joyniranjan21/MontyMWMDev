@@ -10440,10 +10440,10 @@ BoxCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0.6233044, y: 1.804645}
   m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
+    border: {x: 1.5, y: 1.5799999, z: 1.75, w: 1.37}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 11.23, y: 3.74}
-    newSize: {x: 5.57, y: 1.33}
+    oldSize: {x: 12.5, y: 5}
+    newSize: {x: 12.5, y: 5}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -10494,12 +10494,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 7
-  m_Sprite: {fileID: 3463991974477412217, guid: d247a442e9152ae4098295d32d485c54, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d247a442e9152ae4098295d32d485c54, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 5.57, y: 1.33}
+  m_Size: {x: 12.5, y: 5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -16518,8 +16518,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 294814a89634ffe4caeff05c1bd6a136, type: 2}
+  m_sharedMaterial: {fileID: -8429781808329650575, guid: 294814a89634ffe4caeff05c1bd6a136, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -16543,10 +16543,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 2.5
-  m_fontSizeBase: 2.5
+  m_fontSize: 1.5
+  m_fontSizeBase: 1.5
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 1
   m_fontSizeMax: 2.5
   m_fontStyle: 0
@@ -16581,7 +16581,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 8.446468, y: 1.974249, z: 7.943075, w: 2.229396}
+  m_margin: {x: 8.446468, y: 1.8696324, z: 7.6591625, w: 2.229396}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0
@@ -16613,7 +16613,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: -8429781808329650575, guid: 294814a89634ffe4caeff05c1bd6a136, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -18175,15 +18175,15 @@ RectTransform:
   m_GameObject: {fileID: 1838765287}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 34.531097}
-  m_LocalScale: {x: 230.5924, y: 198.8882, z: 2.45311}
+  m_LocalScale: {x: 250, y: 250, z: 2.45311}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 773016405}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -252, y: 73}
-  m_SizeDelta: {x: 20, y: 5}
+  m_AnchorMax: {x: 0.5, y: 0.6504454}
+  m_AnchoredPosition: {x: -290, y: 211}
+  m_SizeDelta: {x: 20.130014, y: -113.76102}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1838765289
 MonoBehaviour:
@@ -18214,8 +18214,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4285231671
+  m_fontColor: {r: 0.21484508, g: 0.44654083, b: 0.42079684, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -18232,14 +18232,14 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 2.5
+  m_fontSize: 2.25
   m_fontSizeBase: 2.5
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 2
   m_fontSizeMax: 2.5
   m_fontStyle: 1
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -18270,7 +18270,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 9.743738, y: 1.974249, z: 7.5993342, w: 2.001714}
+  m_margin: {x: 9.743738, y: 2.6862507, z: 7.5993342, w: 2.001714}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0

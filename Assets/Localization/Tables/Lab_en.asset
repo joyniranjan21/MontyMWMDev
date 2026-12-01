@@ -30,6 +30,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 28630865043660800
+    m_Localized: 'Oki:No worries, we should have some old tools in the storage room. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42793835005075456
+    m_Localized: Oki:Amavi, help our friend find the tools, and we can get this lab
+      set up again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 42794027230027776
     m_Localized: "Amavi: I\u2019ll help you identify the tools we need, and you locate
       them!"
     m_Metadata:
