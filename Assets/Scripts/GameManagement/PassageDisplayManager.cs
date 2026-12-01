@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,7 +25,7 @@ public class PassageDisplayManager : MonoBehaviour
 
     [Header("Camera Control")]
     public CameraPanner passageViewPanner;
-    
+
     [Header("Confidence Handoff")]
     public CameraPanner confidencePanner;
     public ConfidenceManager confidenceManager;
@@ -37,26 +38,63 @@ public class PassageDisplayManager : MonoBehaviour
     public TextMeshProUGUI passageHeadingUI;
     public TextMeshProUGUI passageBodyUI;
     public TextMeshProUGUI questionTextUI;
-    
+
     public TextMeshProUGUI[] answerChoiceUI;
-    public Button[] answerChoiceButtons; 
-    
+    public Button[] answerChoiceButtons;
+
     public Button backButton;
-    public Button forwardButton; // NEW: We now track the forward button
+    public Button forwardButton;
+
+    [Header("Scroll & Reveal Animation")]
+    public RectTransform passagePanelRect;
+    public ScrollRect passageScrollRect;
+    public CanvasGroup questionPanelGroup;
+    [Tooltip("Anchored X position when centered (usually 0 if anchors are centered).")]
+    public float centerXPosition = 0f;
+    public float slideDuration = 0.5f;
+    [Range(0f, 0.2f)]
+    public float bottomScrollThreshold = 0.05f;
 
     [Header("Visual Settings")]
     public Color normalColor = Color.white;
-    public Color selectedColor = new Color(0.7f, 0.7f, 0.7f); 
+    public Color selectedColor = new Color(0.7f, 0.7f, 0.7f);
 
     [Header("Saved State (Read-Only)")]
     public int totalCorrectPassageAnswers = 0;
 
     private int currentPassageIndex = 0;
     private int currentQuestionIndex = 0;
-    
+
     private string[] userSelections;
     private List<string[]> shuffledAnswersCache = new List<string[]>();
     private string[] correctAnswersCache;
+
+    private Vector2 sideAnchoredPosition;
+    private bool hasRevealedQuestions = false;
+    private bool isListeningToScroll = false;
+    private Coroutine revealCoroutine;
+
+    private void Awake()
+    {
+        // Save the left-side position from your Unity Editor layout
+        if (passagePanelRect != null)
+        {
+            sideAnchoredPosition = passagePanelRect.anchoredPosition;
+        }
+
+        if (passageScrollRect != null)
+        {
+            passageScrollRect.onValueChanged.AddListener(OnPassageScrolled);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (passageScrollRect != null)
+        {
+            passageScrollRect.onValueChanged.RemoveListener(OnPassageScrolled);
+        }
+    }
 
     public void LoadPassageByIndex(int index)
     {
@@ -66,9 +104,9 @@ public class PassageDisplayManager : MonoBehaviour
 
         currentPassageIndex = index;
         currentQuestionIndex = 0;
-        
+
         PassageData selectedPassage = allPassages[currentPassageIndex];
-        
+
         if (passageHeadingUI != null) passageHeadingUI.text = selectedPassage.passageHeading;
         if (passageBodyUI != null) passageBodyUI.text = selectedPassage.passageBody;
 
@@ -92,12 +130,126 @@ public class PassageDisplayManager : MonoBehaviour
         }
 
         LoadQuestionUI();
+        ResetPassageLayoutState();
 
         if (passageViewPanner != null)
         {
             passageViewPanner.mainCamera.orthographicSize = defaultCameraSize;
             passageViewPanner.StartPanToTarget();
         }
+    }
+
+    private void ResetPassageLayoutState()
+    {
+
+        questionPanelGroup.gameObject.SetActive(false);
+
+        if (revealCoroutine != null)
+        {
+            StopCoroutine(revealCoroutine);
+            revealCoroutine = null;
+        }
+
+        hasRevealedQuestions = false;
+        isListeningToScroll = false;
+
+        // Center the passage panel
+        if (passagePanelRect != null)
+        {
+            passagePanelRect.anchoredPosition = new Vector2(centerXPosition, sideAnchoredPosition.y);
+        }
+
+        // Hide and disable interaction on the question panel
+        if (questionPanelGroup != null)
+        {
+            questionPanelGroup.alpha = 0f;
+            questionPanelGroup.interactable = false;
+            questionPanelGroup.blocksRaycasts = false;
+        }
+
+        StartCoroutine(ResetScrollAfterLayout());
+    }
+
+    private IEnumerator ResetScrollAfterLayout()
+    {
+        // Wait one frame so ContentSizeFitter / TMP finishes recalculating height
+        yield return null;
+        Canvas.ForceUpdateCanvases();
+
+        if (passageScrollRect != null)
+        {
+            passageScrollRect.verticalNormalizedPosition = 1f;
+
+            // If the passage is too short to scroll, reveal the questions automatically
+            bool isScrollable = passageScrollRect.content.rect.height > passageScrollRect.viewport.rect.height + 5f;
+            if (!isScrollable)
+            {
+                TriggerReveal();
+                yield break;
+            }
+        }
+
+        isListeningToScroll = true;
+    }
+
+    private void OnPassageScrolled(Vector2 scrollPos)
+    {
+        if (!isListeningToScroll || hasRevealedQuestions) return;
+
+        // In Unity ScrollRect, y = 1 is top and y = 0 is bottom
+        if (scrollPos.y <= bottomScrollThreshold)
+        {
+            TriggerReveal();
+        }
+    }
+
+    private void TriggerReveal()
+    {
+        if (hasRevealedQuestions) return;
+        hasRevealedQuestions = true;
+        isListeningToScroll = false;
+
+        revealCoroutine = StartCoroutine(SlideAndRevealCoroutine());
+    }
+
+    private IEnumerator SlideAndRevealCoroutine()
+    {
+        if (questionPanelGroup != null) questionPanelGroup.gameObject.SetActive(true);
+
+        Vector2 startPos = passagePanelRect != null ? passagePanelRect.anchoredPosition : Vector2.zero;
+        float elapsed = 0f;
+
+        while (elapsed < slideDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / slideDuration));
+
+            if (passagePanelRect != null)
+            {
+                passagePanelRect.anchoredPosition = Vector2.Lerp(startPos, sideAnchoredPosition, t);
+            }
+
+            if (questionPanelGroup != null)
+            {
+                questionPanelGroup.alpha = t;
+            }
+
+            yield return null;
+        }
+
+        if (passagePanelRect != null)
+        {
+            passagePanelRect.anchoredPosition = sideAnchoredPosition;
+        }
+
+        if (questionPanelGroup != null)
+        {
+            questionPanelGroup.alpha = 1f;
+            questionPanelGroup.interactable = true;
+            questionPanelGroup.blocksRaycasts = true;
+        }
+
+        revealCoroutine = null;
     }
 
     private string[] ShuffleArray(string[] array)
@@ -128,7 +280,7 @@ public class PassageDisplayManager : MonoBehaviour
             if (i < currentShuffled.Length)
             {
                 answerChoiceUI[i].text = currentShuffled[i];
-                
+
                 if (answerChoiceButtons.Length > i && answerChoiceButtons[i] != null)
                 {
                     ColorBlock cb = answerChoiceButtons[i].colors;
@@ -147,10 +299,7 @@ public class PassageDisplayManager : MonoBehaviour
             }
         }
 
-        // Manage button interactability based on current state
         if (backButton != null) backButton.interactable = (currentQuestionIndex > 0);
-        
-        // NEW: Disable forward button if no answer is currently selected for this question
         if (forwardButton != null) forwardButton.interactable = !string.IsNullOrEmpty(previouslySelected);
     }
 
@@ -178,13 +327,11 @@ public class PassageDisplayManager : MonoBehaviour
             }
         }
 
-        // NEW: Instantly enable the forward button now that an answer has been chosen
         if (forwardButton != null) forwardButton.interactable = true;
     }
 
     public void NextQuestion()
     {
-        // Secondary safety check just in case the button was somehow clicked
         if (string.IsNullOrEmpty(userSelections[currentQuestionIndex])) return;
 
         currentQuestionIndex++;
